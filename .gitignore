@@ -1,0 +1,7 @@
+.DS_Store
+data/
+checkpoints/
+outputs/
+__pycache__/
+*.py[cod]
+.venv/
