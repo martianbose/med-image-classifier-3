@@ -1,5 +1,30 @@
 # Medical Image Classifier (Multi-Modality / Organ-Aware Starter)
 
+## Overview
+
+**med-image-classifier-3** is a medical imaging software project focused on preparing, classifying, and evaluating medical images in a structured, repeatable workflow.
+
+### Purpose
+- **Standardize image classification:** Organize training, validation, and inference steps so experiments and predictions remain comparable across runs.
+- **Support technical review:** Pair model outputs with clear preprocessing assumptions, metrics, and error checks rather than treating predictions as standalone answers.
+- **Preserve reproducibility:** Keep dataset loaders, model definitions, training scripts, and reporting artifacts modular and documented.
+
+### Contents & Core Components
+- **Dataset & preprocessing pipeline:** Handles `[DICOM / NIfTI / PNG or JPEG exports]`, label mappings, train/validation/test splits, intensity normalization, and augmentations.
+- **Model architectures:** Implements `[CNN baselines / transfer-learning backbones / vision models]` for binary or multi-class image categorization.
+- **Training & evaluation scripts:** Runs optimization loops, checkpointing, confusion matrices, ROC/PR curves, and calibration or subgroup checks.
+- **Inference & interface:** Exposes batch or single-image predictions via `[CLI scripts / notebooks / API / web app]`.
+- **Configuration & tests:** Holds hyperparameters, environment specs, sample fixtures, and validation checks alongside the source files.
+
+### Intended Users
+- Machine learning engineers and researchers benchmarking medical imaging pipelines
+- Students and reviewers inspecting training structure, evaluation methodology, and documentation
+- Clinical or informatics collaborators validating data handling boundaries before any pilot study
+
+### Current Status & Limitations
+- Repository maturity, supported imaging modalities, and validation scope are `[Prototype / Academic Project / Benchmark]`.
+- **Not for clinical use:** This repository is not a certified medical device and must not be used for diagnosis, triage, or treatment decisions; verify PHI/HIPAA de-identification, licensing of external weights, and test coverage in the repository before reuse.
+
 PyTorch pipeline for classifying medical images across folder, MedMNIST, and patient-grouped CSV sources, with transfer learning backbones, imbalance handling, clinical-aware metrics, error-focused Grad-CAM interpretability, and reproducible patient splits.
 
 > **Disclaimer:** This project is for educational and research purposes only. It is not a medical device and must not be used for clinical diagnosis, screening, or patient care decisions.
@@ -99,3 +124,7 @@ python smoke_test.py
 ```
 
 The GitHub Actions workflow in `.github/workflows/smoke-test.yml` runs `python smoke_test.py` automatically on pushes and pull requests.
+
+## License
+
+Released under the [MIT License](LICENSE). This license applies to the source code and documentation only—not to third-party medical datasets, patient/PHI records, or external pretrained weights.
